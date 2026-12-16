@@ -21,6 +21,7 @@ TABLES = {
     'T9': ('Table 9: kernel accuracy, normally distributed Q, K, V', ['SAGEAttn-T', 'SAGEAttn-B', 'SAGEAttn-vT', 'SAGEAttn-vB'], ['Cos Sim↑', 'Relative L1↓', 'RMSE↓']),
     'T10': ('Table 10: speed cost of smoothing K (TOPS)', ['CogvideoX ✗', 'CogvideoX ✓', 'UltraPixel ✗', 'UltraPixel ✓'], ['TOPS']),
     'T13': ('Table 13: Llama2-7B WikiText perplexity (an AWQ comparison in the paper; only the Full-Precision and SageAttention columns)', ['Full-Precision', 'SageAttention'], ['Perplexity↓']),
+    'T17': ('Table 17: numerical error of Q·K with per-token quantization in different data types (Unidiffuser, smoothing on)', ['INT8', 'E4M3', 'E5M2'], ['Cos Sim↑', 'Relative L1↓']),
     'T18': ('Table 18: attention error with and without smoothing K', ['Per-token ✗', 'Per-token ✓', 'Per-block ✗', 'Per-block ✓', 'Per-tensor ✗', 'Per-tensor ✓', 'FlashAttention-3 (quant)'],
             ['Cos Sim↑', 'Relative L1↓', 'RMSE↓']),
 }
@@ -40,6 +41,7 @@ PAPER = {
  'T9': {'SAGEAttn-T': [100.0, 0.019, 6.8e-4], 'SAGEAttn-B': [100.0, 0.021, 7.3e-4], 'SAGEAttn-vT': [99.9, 0.064, 0.065], 'SAGEAttn-vB': [98.9, 0.138, 0.067]},
  'T10': {'CogvideoX ✗': [327.57], 'CogvideoX ✓': [327.52], 'UltraPixel ✗': [325.18], 'UltraPixel ✓': [324.56]},
  'T13': {'Full-Precision': [5.4721], 'SageAttention': [5.4729]},
+ 'T17': {'INT8': [99.54, 0.084], 'E4M3': [92.83, 0.342], 'E5M2': [77.95, 0.681]},
  'T18': {'Per-token ✗': [62.24, 1.187, 0.294], 'Per-token ✓': [99.47, 0.045, 0.031], 'Per-block ✗': [30.60, 1.286, 0.464], 'Per-block ✓': [99.31, 0.072, 0.035],
          'Per-tensor ✗': [41.40, 1.554, 0.399], 'Per-tensor ✓': [98.06, 0.126, 0.059], 'FlashAttention-3 (quant)': [26.76, 2.5354, 0.5378]},
 }
@@ -63,7 +65,7 @@ def d(r, a, mul=1.):
     v = f(r.get(a)) if r else None
     return None if v is None or (isinstance(v, float) and math.isnan(v)) else v * mul
 
-def ours(root):
+def ours(root, source):
     T = {k: {} for k in TABLES}
     d1, d2, d4, d4k = read(root, 'exp1.csv'), read(root, 'exp2.csv'), read(root, 'exp4.csv'), read(root, 'exp4_layers.csv')
     d5, d5t, d6, d6t, d7, d8 = read(root, 'exp5.csv'), read(root, 'exp5_table1.csv'), read(root, 'exp6.csv'), read(root, 'exp6_table1.csv'), read(root, 'exp7.csv'), read(root, 'exp8.csv') + read(root, 'exp8_resume*.csv')
@@ -83,7 +85,8 @@ def ours(root):
     for s, a in zip(TABLES['T7'][1], ('CogVid', 'Llama2', 'UltraPix', 'Unidif', 'TIMM')):
         r = find(d2, setting=a)
         if r:
-            o = d(r, 'torch_math_tops' if a == 'TIMM' else 'flash_tops'); g = d(r, 'sage_total_tops')
+            # PyTorch "math" attention as the TIMM baseline only in PyTorch 2.4 (from 2.5 on it upcasts FP16 to FP32 and is not comparable); otherwise FlashAttention2
+            o = d(r, 'torch_math_tops' if a == 'TIMM' and source == 'l4_paper_env' else 'flash_tops'); g = d(r, 'sage_total_tops')
             T['T7'][s] = [o, g, g/o if o and g else None]
     for m, a in (('CogvideoX', 'CogVid'), ('UltraPixel', 'UltraPix')):
         r = find(d2, setting=a); T['T10'][m + ' ✗'] = [d(r, 'sage_no_smoothing_tops')]; T['T10'][m + ' ✓'] = [d(r, 'sage_total_tops')]
@@ -115,6 +118,11 @@ def ours(root):
             if s == 'Full-Precision': continue
             l = [r for r in k5 if r['layer'] == top and r['method'] in a]
             if l: T['T18'][s] = [sum(f(r['cos']) for r in l)/len(l)*100, sum(f(r['L1']) for r in l)/len(l), sum(f(r['RMSE']) for r in l)/len(l)]
+    # T17: the paper's "24th layer" counted from 0 = our layer 25 (the layer with the outlier K)
+    q9 = read(root, 'exp9_unidiffuser_qk.csv')
+    for s in ('INT8', 'E4M3', 'E5M2'):
+        l = [r for r in q9 if r['smoothing'] == 'True' and r['dtype'] == s.lower() and r['layer'] == '25']
+        if l: T['T17'][s] = [sum(f(r['cos']) for r in l)/len(l)*100, sum(f(r['L1']) for r in l)/len(l)]
     return T, d2
 
 # ---------- writing ----------
@@ -173,7 +181,7 @@ for source in SOURCE:
                         S[(c, y)] = [f(r['tops']) for r in m if r['gpu'] == gpu and r['d'] == str(dh) and r['causal'] == str(c) and r['method'] == y]
                 o = write_tables(root, T); plot_speed(S, f'{gpu}, head dim = {dh}', os.path.join(o, f'speed_d{dh}{suf}.png'))
     else:
-        T, d2 = ours(root); o = write_tables(root, T)
+        T, d2 = ours(root, source); o = write_tables(root, T)
         for dh in (64, 128):
             S = speed_ours(d2, dh); path = os.path.join(o, f'speed_d{dh}.png')
             if S: plot_speed(S, f'{SOURCE[source]}, head dim = {dh}', path)
@@ -187,10 +195,11 @@ md = ['# The paper and three reproduction environments, in the paper\'s table la
       '| l4_paper_env | L4 | Python 3.11, PyTorch 2.4.0+cu121, Triton 3.0.0 |', '| l4_our_env | L4 | Python 3.13, PyTorch 2.11.0+cu130, Triton 3.6.0 |', '| rtx5060 | RTX 5060 Laptop | Python 3.12, PyTorch 2.11.0+cu128, Triton 3.6.0 |', '']
 NOTE = {'T1': 'Per-block is the authors\' real kernel here; per-token and per-tensor are simulations. FlashAttention-3 cannot be measured because it needs a Hopper GPU. CogVideo Fscore and UltraPixel FID were not measured.',
        'T4_5': 'The paper uses Llama2 and Unidiffuser layers; we use the 12 layers of ViT-B/16.',
-       'T7': 'Original attention: FlashAttention2; PyTorch “math” attention for TIMM. The paper uses xformers as the baseline for Unidiffuser, we use FlashAttention2. SageAttention includes quantization.',
+       'T7': 'Original attention: FlashAttention2; for TIMM, PyTorch “math” attention in the PyTorch 2.4 environment (l4_paper_env) and FlashAttention2 elsewhere, because from PyTorch 2.5 on the math backend upcasts FP16 to FP32. The paper\'s Sage numbers time the kernel only; ours include smoothing and quantization. The paper uses xformers as the baseline for Unidiffuser, we use FlashAttention2.',
        'T8': 'Full precision is FP16 for Unidiffuser and UltraPixel. UltraPixel: 8 images here (256 in the paper), no FID. Lambada: last-token accuracy. Llava: 400 random questions per set here.',
        'T9': 'N = 4096 here (the paper does not state it). T, vT, vB are simulations; B is the real kernel.',
        'T10': '✗: smoothing off, ✓: on; both include quantization.',
+       'T17': 'The paper reports its 24th layer; counted from 0 this is our layer 25. Mean over the 30 measured head groups and steps of exp9.',
        'T18': 'The paper says it measured “across various models” and does not name the layer. We took Unidiffuser\'s layer with the largest K, averaged over the measured steps.'}
 for k, (title, rows, cols) in TABLES.items():
     md += [f'## {title}', '']

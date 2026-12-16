@@ -22,7 +22,7 @@ def quantize(x, t, m):
     """Quantize x to type t and dequantize back. m: the largest absolute value that sets the scale (broadcastable with x)."""
     if t == 'fp16': return x.half().float()
     s = torch.ones_like(m) if UNSCALED and t != 'int8' else (m / MAXVAL[t]).clamp_min(1e-12); y = x / s
-    y = y.round().clamp(-127, 127) if t == 'int8' else y.to(DTYPE[t]).float()
+    y = y.round().clamp(-127, 127) if t == 'int8' else y.clamp(-MAXVAL[t], MAXVAL[t]).to(DTYPE[t]).float()   # clamp: torch's FP8 cast does not saturate
     return y * s
 
 def attention(q, k, v, qk, pv, causal):
@@ -96,6 +96,6 @@ for qk, pv in COMBOS:
 write_csv(f'exp9_{MODEL}{SUFFIX}_summary.csv', O)
 for sm in (False, True):
     for t in ('int8', 'e4m3', 'e5m2'):
-        l = [r for r in QK if r['smoothing'] == sm and r['dtype'] == t]; k24 = [r for r in l if r['layer'] == 24]
+        l = [r for r in QK if r['smoothing'] == sm and r['dtype'] == t]; k24 = [r for r in l if r['layer'] == 25]   # the paper's "24th layer" counts from 0; our layers count from 1
         print(f"Q·K {t:5s} smoothing={'on' if sm else 'off'} | all layers mean cos={sum(r['cos'] for r in l)/len(l)*100:.2f}% L1={sum(r['L1'] for r in l)/len(l):.3f}"
-              + (f" | layer 24 cos={sum(r['cos'] for r in k24)/len(k24)*100:.2f}% L1={sum(r['L1'] for r in k24)/len(k24):.3f}" if k24 else ''))
+              + (f" | layer 25 (paper: 24th) cos={sum(r['cos'] for r in k24)/len(k24)*100:.2f}% L1={sum(r['L1'] for r in k24)/len(k24):.3f}" if k24 else ''))

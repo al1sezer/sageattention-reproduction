@@ -111,7 +111,7 @@ The paper uses Llama2 and Unidiffuser layers; we use the 12 layers of ViT-B/16.
 
 ## Table 7: speed at real model shapes (TOPS)
 
-Original attention: FlashAttention2; PyTorch “math” attention for TIMM. The paper uses xformers as the baseline for Unidiffuser, we use FlashAttention2. SageAttention includes quantization.
+Original attention: FlashAttention2; for TIMM, PyTorch “math” attention in the PyTorch 2.4 environment (l4_paper_env) and FlashAttention2 elsewhere, because from PyTorch 2.5 on the math backend upcasts FP16 to FP32. The paper's Sage numbers time the kernel only; ours include smoothing and quantization. The paper uses xformers as the baseline for Unidiffuser, we use FlashAttention2.
 
 **Original attention**
 
@@ -121,7 +121,7 @@ Original attention: FlashAttention2; PyTorch “math” attention for TIMM. The 
 | Llama2 (4,32,1536,128) | 130.99 | 38.64 | 37.80 | 24.54 |
 | UltraPixel (2,32,7285,64) | 152.03 | 58.11 | 55.14 | 31.87 |
 | Unidiffuser (4,24,1105,64) | 105.68 | 47.12 | 41.92 | 26.77 |
-| TIMM (12,64,197,64) | 18.91 | 4.4693 | 1.0827 | 1.2565 |
+| TIMM (12,64,197,64) | 18.91 | 4.4693 | 19.31 | 12.74 |
 
 **SageAttention**
 
@@ -141,7 +141,7 @@ Original attention: FlashAttention2; PyTorch “math” attention for TIMM. The 
 | Llama2 (4,32,1536,128) | 1.77 | 0.7905 | 0.8122 | 1.2014 |
 | UltraPixel (2,32,7285,64) | 2.14 | 1.0846 | 1.1529 | 1.7664 |
 | Unidiffuser (4,24,1105,64) | 2.34 | 0.8651 | 0.9778 | 1.2167 |
-| TIMM (12,64,197,64) | 5.89 | 2.6988 | 11.71 | 8.8984 |
+| TIMM (12,64,197,64) | 5.89 | 2.6988 | 0.6567 | 0.8777 |
 
 ## Table 8: end-to-end metrics
 
@@ -217,6 +217,26 @@ N = 4096 here (the paper does not state it). T, vT, vB are simulations; B is the
 |---|---|---|---|---|
 | Full-Precision | 5.4721 | 5.4721 | 5.4721 | — |
 | SageAttention | 5.4729 | 5.4732 | 5.4731 | — |
+
+## Table 17: numerical error of Q·K with per-token quantization in different data types (Unidiffuser, smoothing on)
+
+The paper reports its 24th layer; counted from 0 this is our layer 25. Mean over the 30 measured head groups and steps of exp9.
+
+**Cos Sim↑**
+
+| | paper | l4_paper_env | l4_our_env | rtx5060 |
+|---|---|---|---|---|
+| INT8 | 99.54 | — | 99.62 | 99.62 |
+| E4M3 | 92.83 | — | 94.27 | 94.28 |
+| E5M2 | 77.95 | — | 82.06 | 82.10 |
+
+**Relative L1↓**
+
+| | paper | l4_paper_env | l4_our_env | rtx5060 |
+|---|---|---|---|---|
+| INT8 | 0.084 | — | 0.073 | 0.073 |
+| E4M3 | 0.342 | — | 0.3007 | 0.3008 |
+| E5M2 | 0.681 | — | 0.5991 | 0.599 |
 
 ## Table 18: attention error with and without smoothing K
 

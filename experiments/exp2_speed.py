@@ -35,6 +35,8 @@ def setting(name, shape, causal, math=False):
     if math:
         def m():
             with sdpa_kernel(SDPBackend.MATH): return F.scaled_dot_product_attention(q, k, v)
+        # Since PyTorch 2.5 the math backend upcasts FP16 inputs to FP32, which makes this baseline much slower than in the paper's PyTorch 2.4; keep it in FP16
+        if hasattr(torch.backends.cuda, 'allow_fp16_bf16_reduction_math_sdp'): torch.backends.cuda.allow_fp16_bf16_reduction_math_sdp(True)
         M['torch_math'] = m
     cool_down(); T = {y: [] for y in M}; C = {y: [] for y in M}
     for rnd in range(5):
