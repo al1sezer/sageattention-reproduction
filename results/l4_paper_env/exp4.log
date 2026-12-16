@@ -1,0 +1,34 @@
+Traceback (most recent call last):
+  File "/content/kod/deney4_vit_genis.py", line 4, in <module>
+    import pyarrow.parquet as pq
+  File "/content/py311/lib/python3.11/site-packages/pyarrow/__init__.py", line 59, in <module>
+    from pyarrow.lib import (BuildInfo, CppBuildInfo, RuntimeInfo, set_timezone_db_path,
+  File "pyarrow/lib.pyx", line 42, in init pyarrow.lib
+ImportError: pyarrow requires NumPy 2.0 or newer, found 1.26.4
+FP16 / FP32 toplayıcı (makale Tablo 4-5):
+  SAGE-B, FP16 toplayıcı   ort cos=99.9971%  en kötü=99.9935%  ort L1=0.00663
+  SAGE-B, FP32 toplayıcı   ort cos=99.9971%  en kötü=99.9935%  ort L1=0.00662
+  SAGE-vB (sim)            ort cos=99.9656%  en kötü=99.9221%  ort L1=0.02198
+Uyarlamalı seçim, vB kullanılan katmanlar: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+in1k     50000 Tam hassasiyet (FP16)          doğru=%85.11  uyuşma=%100.00
+in1k     50000 SAGE-B                         doğru=%85.10  uyuşma=%99.85
+in1k     50000 SAGE-B, smoothing kapalı       doğru=%85.12  uyuşma=%99.84
+in1k     50000 SAGE-vB her katmanda (sim)     doğru=%85.07  uyuşma=%99.23
+in1k     50000 Uyarlamalı (B + vB sim)        doğru=%85.07  uyuşma=%99.23
+in1k     50000 Per-token, smoothing           doğru=%85.11  uyuşma=%99.90
+in1k     50000 Per-token, smoothing yok       doğru=%85.11  uyuşma=%99.88
+in1k     50000 Per-tensor, smoothing          doğru=%85.10  uyuşma=%99.80
+in1k     50000 Per-tensor, smoothing yok      doğru=%85.10  uyuşma=%99.80
+  1201 s
+sketch   50889 Tam hassasiyet (FP16)          doğru=%45.13  uyuşma=%100.00
+sketch   50889 SAGE-B                         doğru=%45.14  uyuşma=%99.32
+sketch   50889 SAGE-B, smoothing kapalı       doğru=%45.15  uyuşma=%99.35
+sketch   50889 SAGE-vB her katmanda (sim)     doğru=%45.20  uyuşma=%96.41
+sketch   50889 Uyarlamalı (B + vB sim)        doğru=%45.20  uyuşma=%96.41
+  675 s
+r        30000 Tam hassasiyet (FP16)          doğru=%59.23  uyuşma=%100.00
+r        30000 SAGE-B                         doğru=%59.21  uyuşma=%99.34
+r        30000 SAGE-B, smoothing kapalı       doğru=%59.21  uyuşma=%99.37
+r        30000 SAGE-vB her katmanda (sim)     doğru=%59.23  uyuşma=%96.87
+r        30000 Uyarlamalı (B + vB sim)        doğru=%59.23  uyuşma=%96.87
+  399 s

@@ -1,0 +1,13 @@
+FP16 / FP32 toplayıcı (makale Tablo 4-5):
+  SAGE-B, FP16 toplayıcı   ort cos=99.9970%  en kötü=99.9939%  ort L1=0.00679
+  SAGE-B, FP32 toplayıcı   ort cos=99.9970%  en kötü=99.9939%  ort L1=0.00678
+  SAGE-vB (sim)            ort cos=99.9660%  en kötü=99.9221%  ort L1=0.02220
+Uyarlamalı seçim, vB kullanılan katmanlar: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+in1k     50000 Tam hassasiyet (FP16)          doğru=%85.11  uyuşma=%100.00
+in1k     50000 SAGE-B                         doğru=%85.11  uyuşma=%99.84
+in1k     50000 SAGE-B, smoothing kapalı       doğru=%85.09  uyuşma=%99.86
+in1k     50000 SAGE-vB her katmanda (sim)     doğru=%85.07  uyuşma=%99.22
+in1k     50000 Uyarlamalı (B + vB sim)        doğru=%85.07  uyuşma=%99.22
+in1k     50000 SAGE-T (sim)                   doğru=%85.11  uyuşma=%99.91
+in1k     50000 SAGE-T (sim), smoothing kapalı doğru=%85.11  uyuşma=%99.89
+  994 s

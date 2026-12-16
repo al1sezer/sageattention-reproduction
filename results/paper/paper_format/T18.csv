@@ -1,0 +1,8 @@
+,Cos Sim↑,Relative L1↓,RMSE↓
+Per-token ✗,62.24,1.187,0.294
+Per-token ✓,99.47,0.045,0.031
+Per-block ✗,30.6,1.286,0.464
+Per-block ✓,99.31,0.072,0.035
+Per-tensor ✗,41.4,1.554,0.399
+Per-tensor ✓,98.06,0.126,0.059
+FlashAttention-3 (quant),26.76,2.5354,0.5378

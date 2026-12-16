@@ -1,0 +1,11 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Traceback (most recent call last):
+  File "/content/kod/deney4_vit_genis.py", line 46, in <module>
+    d = veri(kok); x = torch.stack([d[int(i)][0] for i in torch.randperm(len(d), generator=torch.Generator().manual_seed(0))[:100]])
+  File "/content/kod/deney4_vit_genis.py", line 32, in veri
+    def veri(kok): return (Parquet if glob.glob(os.path.join(kok, 'validation-*.parquet')) else Veri)(kok)
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/content/kod/deney4_vit_genis.py", line 26, in __init__
+    assert len(s.yer) == 50000, f'50000 görüntü beklenirdi, {len(s.yer)} bulundu'; s.yer = s.yer[::max(1, math.ceil(len(s.yer)/ADET))]
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError: 50000 görüntü beklenirdi, 3572 bulundu

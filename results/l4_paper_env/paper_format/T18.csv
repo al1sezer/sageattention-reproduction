@@ -1,0 +1,8 @@
+,Cos Sim↑,Relative L1↓,RMSE↓
+Per-token ✗,,,
+Per-token ✓,,,
+Per-block ✗,,,
+Per-block ✓,,,
+Per-tensor ✗,,,
+Per-tensor ✓,,,
+FlashAttention-3 (quant),,,

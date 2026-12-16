@@ -1,0 +1,33 @@
+Disabling torchao because diffusers requires `torchao>=0.15.0` but found version 0.10.0. Upgrade it with `pip install -U 'torchao>=0.15.0'`.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 22 files:   0%|          | 0/22 [00:00<?, ?it/s]Fetching 22 files:   9%|▉         | 2/22 [00:00<00:04,  4.29it/s]Fetching 22 files:  41%|████      | 9/22 [00:00<00:01, 10.61it/s]Fetching 22 files:  64%|██████▎   | 14/22 [00:01<00:00, 10.58it/s]Fetching 22 files:  77%|███████▋  | 17/22 [00:01<00:00, 12.89it/s]Fetching 22 files:  86%|████████▋ | 19/22 [00:16<00:04,  1.62s/it]Fetching 22 files:  91%|█████████ | 20/22 [00:17<00:03,  1.60s/it]Fetching 22 files: 100%|██████████| 22/22 [00:17<00:00,  1.24it/s]
+Loading pipeline components...:   0%|          | 0/9 [00:00<?, ?it/s]An error occurred while trying to fetch /root/.cache/huggingface/hub/models--thu-ml--unidiffuser-v1/snapshots/c70d4103763c0852ede8b83d9c5893e9846be7a2/vae: Error no file named diffusion_pytorch_model.safetensors found in directory /root/.cache/huggingface/hub/models--thu-ml--unidiffuser-v1/snapshots/c70d4103763c0852ede8b83d9c5893e9846be7a2/vae.
+Defaulting to unsafe serialization. Pass `allow_pickle=False` to raise an error instead.
+Loading pipeline components...:  11%|█         | 1/9 [00:00<00:01,  5.97it/s]Loading pipeline components...:  44%|████▍     | 4/9 [00:00<00:00, 14.07it/s]An error occurred while trying to fetch /root/.cache/huggingface/hub/models--thu-ml--unidiffuser-v1/snapshots/c70d4103763c0852ede8b83d9c5893e9846be7a2/text_decoder: Error no file named diffusion_pytorch_model.safetensors found in directory /root/.cache/huggingface/hub/models--thu-ml--unidiffuser-v1/snapshots/c70d4103763c0852ede8b83d9c5893e9846be7a2/text_decoder.
+Defaulting to unsafe serialization. Pass `allow_pickle=False` to raise an error instead.
+Loading pipeline components...:  67%|██████▋   | 6/9 [00:00<00:00, 11.80it/s]An error occurred while trying to fetch /root/.cache/huggingface/hub/models--thu-ml--unidiffuser-v1/snapshots/c70d4103763c0852ede8b83d9c5893e9846be7a2/unet: Error no file named diffusion_pytorch_model.safetensors found in directory /root/.cache/huggingface/hub/models--thu-ml--unidiffuser-v1/snapshots/c70d4103763c0852ede8b83d9c5893e9846be7a2/unet.
+Defaulting to unsafe serialization. Pass `allow_pickle=False` to raise an error instead.
+
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 4446.31it/s]
+Loading pipeline components...:  89%|████████▉ | 8/9 [00:01<00:00,  4.48it/s]
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 200/200 [00:00<00:00, 4564.56it/s]
+Loading pipeline components...: 100%|██████████| 9/9 [00:01<00:00,  4.86it/s]Loading pipeline components...: 100%|██████████| 9/9 [00:01<00:00,  5.80it/s]
+The UniDiffuserPipeline has been deprecated and will not receive bug fixes or feature updates after Diffusers version 0.33.1. 
+Q boyutu 1x24x1105x64 | en büyük |K|: 199.2 -> ortalama çıkınca 17.9 (katman 25)
+  Tam FP16                         ort cos=100.000%  en kötü=100.000%  ort L1=0.0002
+  SAGE-B kernel, smoothing         ort cos=99.964%  en kötü=99.271%  ort L1=0.0138
+  SAGE-B kernel, smoothing kapalı  ort cos=98.449%  en kötü=59.487%  ort L1=0.0626
+  SAGE-T sim, smoothing            ort cos=99.984%  en kötü=99.650%  ort L1=0.0094
+  SAGE-T sim, smoothing kapalı     ort cos=98.729%  en kötü=64.277%  ort L1=0.0507
+Tam FP16: 256 görüntü, 802 s
+Tam FP32: 256 görüntü, 2507 s
+SAGE-B kernel, smoothing: 256 görüntü, 836 s
+SAGE-B kernel, smoothing kapalı: 256 görüntü, 833 s
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights:  46%|████▌     | 271/590 [00:00<00:00, 2673.82it/s]Loading weights:  91%|█████████▏| 539/590 [00:00<00:00, 2553.98it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 2575.77it/s]
+Downloading: "https://github.com/mseitzer/pytorch-fid/releases/download/fid_weights/pt_inception-2015-12-05-6726825d.pth" to /root/.cache/torch/hub/checkpoints/pt_inception-2015-12-05-6726825d.pth
+  0%|          | 0.00/91.2M [00:00<?, ?B/s] 41%|████      | 37.4M/91.2M [00:00<00:00, 385MB/s]100%|██████████| 91.2M/91.2M [00:00<00:00, 484MB/s]
+COCO: 256 açıklama, 92 farklı resim
+Tam FP16                         özgüne benzerlik (PSNR)=inf dB  CLIP=0.2659  FID=168.09
+Tam FP32                         özgüne benzerlik (PSNR)=32.9 dB  CLIP=0.2664  FID=168.02
+SAGE-B kernel, smoothing         özgüne benzerlik (PSNR)=29.4 dB  CLIP=0.2661  FID=168.37
+SAGE-B kernel, smoothing kapalı  özgüne benzerlik (PSNR)=17.5 dB  CLIP=0.2504  FID=233.08

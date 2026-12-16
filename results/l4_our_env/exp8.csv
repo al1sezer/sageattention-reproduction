@@ -1,0 +1,10 @@
+images,method,stageC_s,psnr_dB,clip,swapped_calls,prompt
+0,Full precision,324.89557099342346,inf,0.23936927318572998,2560,A bicycle replica with a clock as the front wheel.
+0,SageAttention,329.166047334671,24.17768096923828,0.24515022337436676,2560,A bicycle replica with a clock as the front wheel.
+0,No smoothing,327.45413041114807,24.766490936279297,0.23588843643665314,2560,A bicycle replica with a clock as the front wheel.
+1,Full precision,325.14240193367004,inf,0.22033536434173584,2560,A black Honda motorcycle parked in front of a garage.
+1,SageAttention,328.42769145965576,21.22319793701172,0.22459277510643005,2560,A black Honda motorcycle parked in front of a garage.
+1,No smoothing,327.45518827438354,22.69790267944336,0.21473386883735657,2560,A black Honda motorcycle parked in front of a garage.
+2,Full precision,325.34157276153564,inf,0.28557297587394714,2560,A room with blue walls and a white sink and door.
+2,SageAttention,328.3953378200531,25.873376846313477,0.2800944447517395,2560,A room with blue walls and a white sink and door.
+2,No smoothing,327.5688304901123,18.254716873168945,0.27362537384033203,2560,A room with blue walls and a white sink and door.

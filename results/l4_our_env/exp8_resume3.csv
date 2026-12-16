@@ -1,0 +1,16 @@
+images,method,stageC_s,psnr_dB,clip,swapped_calls,prompt
+3,Full precision,324.3876791000366,inf,0.24556277692317963,2560,A car that seems to be parked illegally behind a legally parked car
+3,SageAttention,329.56406450271606,18.347646713256836,0.2457095980644226,2560,A car that seems to be parked illegally behind a legally parked car
+3,No smoothing,328.18135952949524,19.549724578857422,0.24043525755405426,2560,A car that seems to be parked illegally behind a legally parked car
+4,Full precision,324.7128894329071,inf,0.22621580958366394,2560,A large passenger airplane flying through the air.
+4,SageAttention,327.9870846271515,24.807252883911133,0.22935329377651215,2560,A large passenger airplane flying through the air.
+4,No smoothing,327.0863251686096,22.490806579589844,0.21651417016983032,2560,A large passenger airplane flying through the air.
+5,Full precision,324.69220423698425,inf,0.22940433025360107,2560,There is a GOL plane taking off in a partly cloudy sky.
+5,SageAttention,327.9589989185333,24.24289321899414,0.23201575875282288,2560,There is a GOL plane taking off in a partly cloudy sky.
+5,No smoothing,326.93774485588074,24.32326889038086,0.24051883816719055,2560,There is a GOL plane taking off in a partly cloudy sky.
+6,Full precision,324.8646321296692,inf,0.29718315601348877,2560,Blue and white color scheme in a small bathroom.
+6,SageAttention,327.943505525589,17.5196475982666,0.29330337047576904,2560,Blue and white color scheme in a small bathroom.
+6,No smoothing,327.122763633728,14.602889060974121,0.2735806107521057,2560,Blue and white color scheme in a small bathroom.
+7,Full precision,324.73486042022705,inf,0.2660030126571655,2560,This is a blue and white bathroom with a wall sink and a lifesaver on the wall.
+7,SageAttention,328.0256145000458,25.709911346435547,0.2541159689426422,2560,This is a blue and white bathroom with a wall sink and a lifesaver on the wall.
+7,No smoothing,327.1615469455719,21.10138702392578,0.2676549255847931,2560,This is a blue and white bathroom with a wall sink and a lifesaver on the wall.

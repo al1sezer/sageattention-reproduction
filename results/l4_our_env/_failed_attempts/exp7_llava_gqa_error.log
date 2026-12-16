@@ -1,0 +1,9 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:14<00:43, 14.45s/it]Fetching 4 files:  50%|█████     | 2/4 [00:47<00:50, 25.47s/it]Fetching 4 files: 100%|██████████| 4/4 [00:47<00:00, 11.91s/it]
+Loading weights:   0%|          | 0/687 [00:00<?, ?it/s]Loading weights:  69%|██████▉   | 476/687 [00:00<00:00, 4755.98it/s]Loading weights: 100%|██████████| 687/687 [00:00<00:00, 5573.95it/s]
+en büyük |K|: 24.6 -> ortalama çıkınca 12.5
+Traceback (most recent call last):
+  File "/content/kod/deney7_llava.py", line 51, in <module>
+    t0 = time.time(); n = [0, 0]; c = [cevapla(f, r, n) for r in R]; assert n[0] and not n[1], f'attention tam değişmedi: {n}'
+                                                                            ^^^^^^^^^^^^^^^^^
+AssertionError: attention tam değişmedi: [9600, 61856]

@@ -1,0 +1,9 @@
+,Llama WikiText↓,CogVideo Fscore↑,Unidiffuser FID↓,UltraPixel FID↓,TIMM ImageNet↑
+Full-Precision,5.823,3.768,163.33,179.78,84.79
+Per-token ✗,5.824,1.924,221.18,193.36,84.21
+Per-token ✓,5.824,3.734,166.52,179.79,84.74
+Per-block ✗,5.825,2.014,229.08,195.67,84.18
+Per-block ✓,5.824,3.718,166.93,179.98,84.76
+Per-tensor ✗,5.826,1.902,267.06,196.26,84.12
+Per-tensor ✓,5.824,3.64,167.65,180.21,84.69
+FlashAttn3 (with quant),5.85,3.394,394.13,383.61,84.7

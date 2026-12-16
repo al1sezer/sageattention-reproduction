@@ -1,0 +1,18 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+FP16 / FP32 toplayıcı (makale Tablo 4-5):
+  SAGE-B, FP16 toplayıcı   ort cos=99.9971%  en kötü=99.9935%  ort L1=0.00655
+  SAGE-B, FP32 toplayıcı   ort cos=99.9971%  en kötü=99.9935%  ort L1=0.00653
+  SAGE-vB (sim)            ort cos=99.9654%  en kötü=99.9453%  ort L1=0.02186
+Uyarlamalı seçim, vB kullanılan katmanlar: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+sketch   50889 Tam hassasiyet (FP16)          doğru=%45.12  uyuşma=%100.00
+sketch   50889 SAGE-B                         doğru=%45.13  uyuşma=%99.32
+sketch   50889 SAGE-B, smoothing kapalı       doğru=%45.13  uyuşma=%99.37
+sketch   50889 SAGE-vB her katmanda (sim)     doğru=%45.18  uyuşma=%96.53
+sketch   50889 Uyarlamalı (B + vB sim)        doğru=%45.18  uyuşma=%96.53
+  668 s
+r        30000 Tam hassasiyet (FP16)          doğru=%59.22  uyuşma=%100.00
+r        30000 SAGE-B                         doğru=%59.22  uyuşma=%99.36
+r        30000 SAGE-B, smoothing kapalı       doğru=%59.19  uyuşma=%99.37
+r        30000 SAGE-vB her katmanda (sim)     doğru=%59.24  uyuşma=%96.87
+r        30000 Uyarlamalı (B + vB sim)        doğru=%59.24  uyuşma=%96.87
+  394 s

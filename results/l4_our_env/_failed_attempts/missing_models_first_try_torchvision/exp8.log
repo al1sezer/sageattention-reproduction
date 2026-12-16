@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "/content/kod/deney8_ultrapixel.py", line 12, in <module>
+    from inference.utils import calculate_latent_sizes, get_target_lr_size, generation_c, decode_b, show_images
+  File "/content/UltraPixel/inference/utils.py", line 4, in <module>
+    import torchvision
+  File "/usr/local/lib/python3.13/dist-packages/torchvision/__init__.py", line 8, in <module>
+    from torchvision import (
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+    )  # usort:skip
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torchvision/_meta_registrations.py", line 163, in <module>
+    @torch.library.register_fake("torchvision::nms")
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/library.py", line 1087, in register
+    use_lib._register_fake(
+    ~~~~~~~~~~~~~~~~~~~~~~^
+        op_name, func, _stacklevel=stacklevel + 1, allow_override=allow_override
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/library.py", line 204, in _register_fake
+    handle = entry.fake_impl.register(
+        func_to_register, source, lib=self, allow_override=allow_override
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch/_library/fake_impl.py", line 50, in register
+    if torch._C._dispatch_has_kernel_for_dispatch_key(self.qualname, "Meta"):
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: operator torchvision::nms does not exist

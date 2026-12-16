@@ -1,0 +1,30 @@
+Disabling torchao because diffusers requires `torchao>=0.15.0` but found version 0.10.0. Upgrade it with `pip install -U 'torchao>=0.15.0'`.
+Fetching 22 files:   0%|          | 0/22 [00:00<?, ?it/s]Fetching 22 files:   9%|▉         | 2/22 [00:00<00:04,  4.13it/s]Fetching 22 files:  36%|███▋      | 8/22 [00:00<00:00, 16.57it/s]Fetching 22 files:  55%|█████▍    | 12/22 [00:01<00:00, 11.39it/s]Fetching 22 files:  68%|██████▊   | 15/22 [00:01<00:00,  9.27it/s]Fetching 22 files:  82%|████████▏ | 18/22 [00:05<00:01,  2.21it/s]Fetching 22 files:  91%|█████████ | 20/22 [00:18<00:03,  1.84s/it]Fetching 22 files: 100%|██████████| 22/22 [00:18<00:00,  1.21it/s]
+Loading pipeline components...:   0%|          | 0/9 [00:00<?, ?it/s]An error occurred while trying to fetch /root/.cache/huggingface/hub/models--thu-ml--unidiffuser-v1/snapshots/c70d4103763c0852ede8b83d9c5893e9846be7a2/unet: Error no file named diffusion_pytorch_model.safetensors found in directory /root/.cache/huggingface/hub/models--thu-ml--unidiffuser-v1/snapshots/c70d4103763c0852ede8b83d9c5893e9846be7a2/unet.
+Defaulting to unsafe serialization. Pass `allow_pickle=False` to raise an error instead.
+Loading pipeline components...:  11%|█         | 1/9 [00:00<00:04,  1.63it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 4503.28it/s]
+Loading pipeline components...:  22%|██▏       | 2/9 [00:00<00:02,  2.52it/s]An error occurred while trying to fetch /root/.cache/huggingface/hub/models--thu-ml--unidiffuser-v1/snapshots/c70d4103763c0852ede8b83d9c5893e9846be7a2/vae: Error no file named diffusion_pytorch_model.safetensors found in directory /root/.cache/huggingface/hub/models--thu-ml--unidiffuser-v1/snapshots/c70d4103763c0852ede8b83d9c5893e9846be7a2/vae.
+Defaulting to unsafe serialization. Pass `allow_pickle=False` to raise an error instead.
+Loading pipeline components...:  56%|█████▌    | 5/9 [00:01<00:00,  6.26it/s]An error occurred while trying to fetch /root/.cache/huggingface/hub/models--thu-ml--unidiffuser-v1/snapshots/c70d4103763c0852ede8b83d9c5893e9846be7a2/text_decoder: Error no file named diffusion_pytorch_model.safetensors found in directory /root/.cache/huggingface/hub/models--thu-ml--unidiffuser-v1/snapshots/c70d4103763c0852ede8b83d9c5893e9846be7a2/text_decoder.
+Defaulting to unsafe serialization. Pass `allow_pickle=False` to raise an error instead.
+Loading pipeline components...:  78%|███████▊  | 7/9 [00:01<00:00,  7.01it/s]
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 200/200 [00:00<00:00, 4601.97it/s]
+Loading pipeline components...: 100%|██████████| 9/9 [00:01<00:00,  7.74it/s]Loading pipeline components...: 100%|██████████| 9/9 [00:01<00:00,  5.99it/s]
+The UniDiffuserPipeline has been deprecated and will not receive bug fixes or feature updates after Diffusers version 0.33.1. 
+Q,K e4m3  P,V e4m3  | ortalama cos=99.80% L1=0.0413 RMSE=7.21e-03 | en kötü cos=96.05% L1=0.1629 RMSE=8.26e-02
+Q,K e4m3  P,V e5m2  | ortalama cos=99.76% L1=0.0522 RMSE=8.46e-03 | en kötü cos=95.99% L1=0.1743 RMSE=8.32e-02
+Q,K e4m3  P,V int8  | ortalama cos=96.80% L1=0.1829 RMSE=1.68e-02 | en kötü cos=66.45% L1=0.7450 RMSE=1.32e-02
+Q,K e5m2  P,V e4m3  | ortalama cos=99.08% L1=0.0805 RMSE=1.47e-02 | en kötü cos=81.36% L1=0.4518 RMSE=1.80e-01
+Q,K e5m2  P,V e5m2  | ortalama cos=99.03% L1=0.0885 RMSE=1.55e-02 | en kötü cos=81.37% L1=0.4600 RMSE=1.80e-01
+Q,K e5m2  P,V int8  | ortalama cos=96.08% L1=0.2101 RMSE=2.28e-02 | en kötü cos=66.65% L1=0.7401 RMSE=1.30e-02
+Q,K int8  P,V e4m3  | ortalama cos=99.97% L1=0.0202 RMSE=3.05e-03 | en kötü cos=99.67% L1=0.0510 RMSE=2.13e-02
+Q,K int8  P,V e5m2  | ortalama cos=99.92% L1=0.0352 RMSE=4.99e-03 | en kötü cos=99.60% L1=0.0680 RMSE=2.42e-02
+Q,K int8  P,V int8  | ortalama cos=96.95% L1=0.1714 RMSE=1.39e-02 | en kötü cos=65.81% L1=0.7436 RMSE=1.32e-02
+Q,K int8  P,V fp16  | ortalama cos=99.99% L1=0.0092 RMSE=1.77e-03 | en kötü cos=99.71% L1=0.0348 RMSE=1.98e-02
+Q·K int8  smoothing=yok | tüm katmanlar ort cos=100.00% L1=0.002 | 24. katman cos=100.00% L1=0.001
+Q·K e4m3  smoothing=yok | tüm katmanlar ort cos=99.99% L1=0.011 | 24. katman cos=100.00% L1=0.005
+Q·K e5m2  smoothing=yok | tüm katmanlar ort cos=99.97% L1=0.021 | 24. katman cos=99.99% L1=0.010
+Q·K int8  smoothing=var | tüm katmanlar ort cos=99.97% L1=0.010 | 24. katman cos=99.95% L1=0.022
+Q·K e4m3  smoothing=var | tüm katmanlar ort cos=99.56% L1=0.041 | 24. katman cos=99.44% L1=0.080
+Q·K e5m2  smoothing=var | tüm katmanlar ort cos=98.63% L1=0.082 | 24. katman cos=97.81% L1=0.160

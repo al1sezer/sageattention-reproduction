@@ -1,0 +1,26 @@
+# Python caches and downloaded archives
+__pycache__/
+*.pyc
+*.zip
+
+# Presentation: submitted separately, not part of the code repository
+slides/
+
+# Generated at run time by experiments/common.py (copy of the authors' kernel)
+results/rtx5060/_kernel_fp32_accumulator.py
+# 16-image trial run, not used in any table
+results/rtx5060/unidiffuser/trial16*
+# UltraPixel single images (30 MB); the combined comparison images are kept
+results/l4_our_env/ultrapixel_0*.jpg
+# Earlier notebooks of the first L4 runs (archival)
+colab/earlier_runs/
+
+# Extra experiments that have no counterpart in the paper (kept locally, not submitted)
+experiments/exp3_vit_imagenetv2.py
+results/*/exp3*
+results/*/_failed_attempts/exp3*
+plots.py
+results/rtx5060/plot*.png
+results/rtx5060/exp9_sensitivity.log
+results/rtx5060/exp9_unidiffuser_unscaled*
+results/rtx5060/exp9_unidiffuser_*prompts8*

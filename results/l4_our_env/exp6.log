@@ -1,0 +1,19 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:26<00:26, 26.28s/it]Fetching 2 files: 100%|██████████| 2/2 [00:39<00:00, 18.36s/it]Fetching 2 files: 100%|██████████| 2/2 [00:39<00:00, 19.54s/it]
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 4423.01it/s]
+Generating test split:   0%|          | 0/4358 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 4358/4358 [00:00<00:00, 279551.84 examples/s]
+Generating train split:   0%|          | 0/36718 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 36718/36718 [00:00<00:00, 710948.87 examples/s]
+Generating validation split:   0%|          | 0/3760 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 3760/3760 [00:00<00:00, 628285.05 examples/s]
+Generating train split:   0%|          | 0/2662 [00:00<?, ? examples/s]Generating train split:  38%|███▊      | 1000/2662 [00:02<00:04, 392.43 examples/s]Generating train split:  88%|████████▊ | 2331/2662 [00:04<00:00, 515.97 examples/s]Generating train split: 100%|██████████| 2662/2662 [00:04<00:00, 613.67 examples/s]Generating train split: 100%|██████████| 2662/2662 [00:04<00:00, 554.37 examples/s]
+Generating test split:   0%|          | 0/5153 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 5153/5153 [00:00<00:00, 265085.90 examples/s]
+Generating validation split:   0%|          | 0/4869 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 4869/4869 [00:00<00:00, 468063.22 examples/s]
+Generating test split:   0%|          | 0/14042 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 14042/14042 [00:00<00:00, 485219.41 examples/s]
+Generating validation split:   0%|          | 0/1531 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 1531/1531 [00:00<00:00, 304870.12 examples/s]
+Generating dev split:   0%|          | 0/285 [00:00<?, ? examples/s]Generating dev split: 100%|██████████| 285/285 [00:00<00:00, 112294.66 examples/s]
+Generating auxiliary_train split:   0%|          | 0/99842 [00:00<?, ? examples/s]Generating auxiliary_train split:  29%|██▉       | 29000/99842 [00:00<00:00, 238189.53 examples/s]Generating auxiliary_train split:  59%|█████▉    | 59000/99842 [00:00<00:00, 268584.35 examples/s]Generating auxiliary_train split: 100%|██████████| 99842/99842 [00:00<00:00, 334088.60 examples/s]
+SAGE-B                       ort cos=99.978%  en kötü=99.964%  en büyük |K|=21.0
+SAGE-B, smoothing kapalı     ort cos=99.968%  en kötü=99.945%  en büyük |K|=21.0
+WikiText 166 x 2048 token | LAMBADA 5153 | MMLU 14042
+Tam hassasiyet (FP16)        perplexity=5.4721  LAMBADA son token=0.8900 sözcük=0.6876  MMLU=0.4173  özgünle aynı cevap=100.00%  (28 dk)
+SAGE-B                       perplexity=5.4731  LAMBADA son token=0.8904 sözcük=0.6893  MMLU=0.4184  özgünle aynı cevap=97.09%  (29 dk)
+SAGE-B, smoothing kapalı     perplexity=5.4740  LAMBADA son token=0.8896 sözcük=0.6879  MMLU=0.4160  özgünle aynı cevap=96.75%  (29 dk)

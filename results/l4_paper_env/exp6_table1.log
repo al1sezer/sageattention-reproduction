@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/content/kod/deney6_llama.py", line 7, in <module>
+    from datasets import load_dataset
+  File "/content/py311/lib/python3.11/site-packages/datasets/__init__.py", line 17, in <module>
+    from .arrow_dataset import Column, Dataset
+  File "/content/py311/lib/python3.11/site-packages/datasets/arrow_dataset.py", line 59, in <module>
+    import pyarrow as pa
+  File "/content/py311/lib/python3.11/site-packages/pyarrow/__init__.py", line 59, in <module>
+    from pyarrow.lib import (BuildInfo, CppBuildInfo, RuntimeInfo, set_timezone_db_path,
+  File "pyarrow/lib.pyx", line 42, in init pyarrow.lib
+ImportError: pyarrow requires NumPy 2.0 or newer, found 1.26.4
+Downloading shards:   0%|          | 0/2 [00:00<?, ?it/s]Downloading shards:  50%|█████     | 1/2 [00:30<00:30, 30.26s/it]Downloading shards: 100%|██████████| 2/2 [00:41<00:00, 18.79s/it]Downloading shards: 100%|██████████| 2/2 [00:41<00:00, 20.51s/it]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  5.50it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  6.01it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  5.92it/s]
+Generating test split:   0%|          | 0/4358 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 4358/4358 [00:00<00:00, 172955.26 examples/s]
+Generating train split:   0%|          | 0/36718 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 36718/36718 [00:00<00:00, 708280.81 examples/s]
+Generating validation split:   0%|          | 0/3760 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 3760/3760 [00:00<00:00, 568698.68 examples/s]
+SAGE-B                       ort cos=99.978%  en kötü=99.963%  en büyük |K|=21.0
+SAGE-B, smoothing kapalı     ort cos=99.968%  en kötü=99.946%  en büyük |K|=21.0
+WikiText 166 x 2048 token | LAMBADA 0 | MMLU 0
+Tam hassasiyet (FP16)        perplexity=5.4721  LAMBADA son token=nan sözcük=nan  MMLU=nan  özgünle aynı cevap=nan%  (2 dk)
+Per-token, smoothing         perplexity=5.4727  LAMBADA son token=nan sözcük=nan  MMLU=nan  özgünle aynı cevap=nan%  (4 dk)
+Per-token, smoothing yok     perplexity=5.4728  LAMBADA son token=nan sözcük=nan  MMLU=nan  özgünle aynı cevap=nan%  (4 dk)
+Per-block, smoothing         perplexity=5.4732  LAMBADA son token=nan sözcük=nan  MMLU=nan  özgünle aynı cevap=nan%  (2 dk)
+Per-block, smoothing yok     perplexity=5.4736  LAMBADA son token=nan sözcük=nan  MMLU=nan  özgünle aynı cevap=nan%  (2 dk)
+Per-tensor, smoothing        perplexity=5.4749  LAMBADA son token=nan sözcük=nan  MMLU=nan  özgünle aynı cevap=nan%  (4 dk)
+Per-tensor, smoothing yok    perplexity=5.4756  LAMBADA son token=nan sözcük=nan  MMLU=nan  özgünle aynı cevap=nan%  (4 dk)

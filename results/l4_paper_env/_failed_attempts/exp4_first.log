@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/content/kod/deney4_vit_genis.py", line 4, in <module>
+    import pyarrow.parquet as pq
+  File "/content/py311/lib/python3.11/site-packages/pyarrow/__init__.py", line 59, in <module>
+    from pyarrow.lib import (BuildInfo, CppBuildInfo, RuntimeInfo, set_timezone_db_path,
+  File "pyarrow/lib.pyx", line 42, in init pyarrow.lib
+ImportError: pyarrow requires NumPy 2.0 or newer, found 1.26.4

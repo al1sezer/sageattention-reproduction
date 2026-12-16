@@ -1,0 +1,20 @@
+,Full-Precision,SageAttention
+Llama2 WikiText↓,,
+Llama2 Lambada↑,,
+Llama2 MMLU↑,,
+CogvideoX CLIPSIM↑,,
+CogvideoX FScore↑,,
+Unidiffuser FID↓,,
+Unidiffuser sFID↓,,
+Unidiffuser CLIP↑,,
+Unidiffuser IR↑,,
+UltraPixel FID↓,,
+UltraPixel sFID↓,,
+UltraPixel CLIP↑,,
+UltraPixel IR↑,,
+TIMM ImageNet↑,85.10800004005432,85.09600162506104
+TIMM Sketch↑,45.12763023376465,45.13549208641052
+TIMM ImageNet-r↑,59.23333168029785,59.20666456222534
+Llava1.6 TextVQA↑,,
+Llava1.6 POPE↑,,
+Llava1.6 VQAv2↑,,

@@ -1,0 +1,16 @@
+The UniDiffuserPipeline has been deprecated and will not receive bug fixes or feature updates after Diffusers version 0.33.1. 
+Q boyutu 1x24x1105x64 | en büyük |K|: 199.1 -> ortalama çıkınca 16.8 (katman 25)
+  Tam FP16                         ort cos=100.000%  en kötü=100.000%  ort L1=0.0002
+  SAGE-B kernel, smoothing         ort cos=99.964%  en kötü=99.415%  ort L1=0.0139
+  SAGE-B kernel, smoothing kapalı  ort cos=98.377%  en kötü=58.492%  ort L1=0.0633
+  SAGE-T sim, smoothing            ort cos=99.983%  en kötü=99.680%  ort L1=0.0095
+  SAGE-T sim, smoothing kapalı     ort cos=98.686%  en kötü=64.502%  ort L1=0.0515
+Tam FP16: 256 görüntü, 1177 s
+Tam FP32: 256 görüntü, 2564 s
+SAGE-B kernel, smoothing: 256 görüntü, 1143 s
+SAGE-B kernel, smoothing kapalı: 256 görüntü, 1133 s
+COCO: 256 açıklama, 92 farklı resim
+Tam FP16                         özgüne benzerlik (PSNR)=inf dB  CLIP=0.2661  FID=168.49
+Tam FP32                         özgüne benzerlik (PSNR)=32.5 dB  CLIP=0.2652  FID=167.89
+SAGE-B kernel, smoothing         özgüne benzerlik (PSNR)=29.1 dB  CLIP=0.2660  FID=168.09
+SAGE-B kernel, smoothing kapalı  özgüne benzerlik (PSNR)=17.6 dB  CLIP=0.2503  FID=237.13

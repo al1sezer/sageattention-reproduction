@@ -1,0 +1,7 @@
+name, memory.total [MiB], driver_version
+NVIDIA L4, 23034 MiB, 580.82.07
+diffusers                                0.43.0
+timm                                     1.0.32
+torch                                    2.11.0
+transformers                             5.27.1
+triton                                   3.6.0

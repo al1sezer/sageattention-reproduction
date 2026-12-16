@@ -1,0 +1,8 @@
+method,wikitext_ppl,lambada_last_token,lambada_word,mmlu,mmlu_same_as_full,windows,minutes
+Full precision (FP16),5.4720665919417595,nan,nan,nan,nan,166,1.8713001966476441
+"Per-token, smoothing",5.472832014838967,nan,nan,nan,nan,166,3.8722057263056437
+"Per-token, no smoothing",5.4726778223061645,nan,nan,nan,nan,166,3.8225881258646646
+"Per-block, smoothing",5.473110200877289,nan,nan,nan,nan,166,1.9211015939712524
+"Per-block, no smoothing",5.473967080090751,nan,nan,nan,nan,166,1.9177894035975138
+"Per-tensor, smoothing",5.475267240650869,nan,nan,nan,nan,166,3.854506746927897
+"Per-tensor, no smoothing",5.475133608644576,nan,nan,nan,nan,166,3.8091548601786296

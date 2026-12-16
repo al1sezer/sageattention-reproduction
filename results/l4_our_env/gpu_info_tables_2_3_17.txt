@@ -1,0 +1,2 @@
+NVIDIA L4, 580.82.07
+python 3.13.18 | torch 2.11.0+cu130 cuda 13.0 | triton 3.6.0 | transformers 5.27.1 | timm 1.0.32

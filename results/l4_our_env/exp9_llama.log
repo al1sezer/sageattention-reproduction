@@ -1,0 +1,21 @@
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:19<00:19, 19.93s/it]Fetching 2 files: 100%|██████████| 2/2 [00:39<00:00, 19.63s/it]Fetching 2 files: 100%|██████████| 2/2 [00:39<00:00, 19.67s/it]
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 4773.54it/s]
+Generating test split:   0%|          | 0/4358 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 4358/4358 [00:00<00:00, 289826.49 examples/s]
+Generating train split:   0%|          | 0/36718 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 36718/36718 [00:00<00:00, 740515.33 examples/s]
+Generating validation split:   0%|          | 0/3760 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 3760/3760 [00:00<00:00, 628610.61 examples/s]
+Q,K e4m3  P,V e4m3  | ortalama cos=99.75% L1=0.0680 RMSE=6.54e-03 | en kötü cos=99.49% L1=0.0944 RMSE=2.29e-03
+Q,K e4m3  P,V e5m2  | ortalama cos=99.67% L1=0.0784 RMSE=7.53e-03 | en kötü cos=99.35% L1=0.1104 RMSE=1.92e-03
+Q,K e4m3  P,V int8  | ortalama cos=99.18% L1=0.1499 RMSE=1.11e-02 | en kötü cos=97.47% L1=0.2808 RMSE=5.10e-03
+Q,K e5m2  P,V e4m3  | ortalama cos=99.05% L1=0.1310 RMSE=1.26e-02 | en kötü cos=97.67% L1=0.1986 RMSE=4.82e-03
+Q,K e5m2  P,V e5m2  | ortalama cos=98.97% L1=0.1371 RMSE=1.31e-02 | en kötü cos=97.56% L1=0.2040 RMSE=4.94e-03
+Q,K e5m2  P,V int8  | ortalama cos=98.50% L1=0.1951 RMSE=1.55e-02 | en kötü cos=95.73% L1=0.3518 RMSE=6.62e-03
+Q,K int8  P,V e4m3  | ortalama cos=99.96% L1=0.0275 RMSE=2.69e-03 | en kötü cos=99.93% L1=0.0371 RMSE=6.45e-04
+Q,K int8  P,V e5m2  | ortalama cos=99.88% L1=0.0455 RMSE=4.57e-03 | en kötü cos=99.79% L1=0.0626 RMSE=1.10e-03
+Q,K int8  P,V int8  | ortalama cos=99.40% L1=0.1256 RMSE=9.27e-03 | en kötü cos=97.93% L1=0.2484 RMSE=4.62e-03
+Q,K int8  P,V fp16  | ortalama cos=99.98% L1=0.0168 RMSE=1.62e-03 | en kötü cos=99.97% L1=0.0223 RMSE=5.43e-04
+Q·K int8  smoothing=yok | tüm katmanlar ort cos=100.00% L1=0.005 | 24. katman cos=100.00% L1=0.005
+Q·K e4m3  smoothing=yok | tüm katmanlar ort cos=99.98% L1=0.019 | 24. katman cos=99.98% L1=0.019
+Q·K e5m2  smoothing=yok | tüm katmanlar ort cos=99.91% L1=0.038 | 24. katman cos=99.91% L1=0.037
+Q·K int8  smoothing=var | tüm katmanlar ort cos=100.00% L1=0.007 | 24. katman cos=100.00% L1=0.008
+Q·K e4m3  smoothing=var | tüm katmanlar ort cos=99.97% L1=0.023 | 24. katman cos=99.97% L1=0.023
+Q·K e5m2  smoothing=var | tüm katmanlar ort cos=99.89% L1=0.046 | 24. katman cos=99.89% L1=0.045
