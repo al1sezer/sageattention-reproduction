@@ -95,7 +95,8 @@ def ours(root, source):
     full, sg = ('Full precision (FP16)', 'Full FP16', 'Full precision'), ('SAGE-B', 'SAGE-B kernel, smoothing', 'SageAttention', 'Per-block, smoothing')
     T8 = T['T8']
     for s, a, k in (('Llama2 WikiText↓', 'wikitext_ppl', 1), ('Llama2 Lambada↑', 'lambada_last_token', 1), ('Llama2 MMLU↑', 'mmlu', 1)):
-        T8[s] = [d(find(d6, method=full), a, k), d(find(d6, method=sg), a, k)]
+        l6 = d6 or d6t   # the paper environment ran Llama2 only in the Table 1 run (exp6_table1), which includes full precision and SageAttention
+        T8[s] = [d(find(l6, method=full), a, k), d(find(l6, method=sg), a, k)]
     T8['Unidiffuser FID↓'] = [d(find(d5, method=full), 'fid'), d(find(d5, method=sg), 'fid')]
     T8['Unidiffuser CLIP↑'] = [d(find(d5, method=full), 'clip'), d(find(d5, method=sg), 'clip')]
     for y, i in ((full, 0), (sg, 1)):

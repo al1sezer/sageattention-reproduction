@@ -169,7 +169,7 @@ Full precision is FP16 for Unidiffuser and UltraPixel. UltraPixel: 8 images here
 
 | Metric | paper | l4_paper_env | l4_our_env | rtx5060 |
 |---|---|---|---|---|
-| Llama2 WikiText↓ | 5.823 → 5.824 | — → — | 5.4721 → 5.4731 | — → — |
+| Llama2 WikiText↓ | 5.823 → 5.824 | 5.4721 → 5.4732 | 5.4721 → 5.4731 | — → — |
 | Llama2 Lambada↑ | 0.886 → 0.887 | — → — | 0.89 → 0.8904 | — → — |
 | Llama2 MMLU↑ | 0.46 → 0.46 | — → — | 0.4173 → 0.4184 | — → — |
 | CogvideoX CLIPSIM↑ | 0.1837 → 0.1836 | — → — | — → — | — → — |
