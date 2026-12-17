@@ -111,37 +111,57 @@ The paper uses Llama2 and Unidiffuser layers; we use the 12 layers of ViT-B/16.
 
 ## Table 7: speed at real model shapes (TOPS)
 
-Original attention: FlashAttention2; for TIMM, PyTorch “math” attention in the PyTorch 2.4 environment (l4_paper_env) and FlashAttention2 elsewhere, because from PyTorch 2.5 on the math backend upcasts FP16 to FP32. The paper's Sage numbers time the kernel only; ours include smoothing and quantization. The paper uses xformers as the baseline for Unidiffuser, we use FlashAttention2.
+Original attention as in the paper: FlashAttention2 for CogvideoX, Llama2 and UltraPixel, xformers for Unidiffuser, Torch for TIMM; defined as in the authors' bench/bench_baseline.py (PyTorch SDPA flash / memory-efficient / math backend). SageAttention: the kernel only, as timed in the paper; "with passes" adds the separate smoothing and quantization passes of the v1 code. From PyTorch 2.5 on the math backend is slower even in FP16, so the TIMM row is comparable to the paper only in l4_paper_env (PyTorch 2.4). Experiment exp2_table7.py.
 
 **Original attention**
 
 | | paper | l4_paper_env | l4_our_env | rtx5060 |
 |---|---|---|---|---|
-| CogvideoX (2,30,17776,64) | 163.37 | 59.80 | 57.00 | 32.07 |
-| Llama2 (4,32,1536,128) | 130.99 | 38.64 | 37.80 | 24.54 |
-| UltraPixel (2,32,7285,64) | 152.03 | 58.11 | 55.14 | 31.87 |
-| Unidiffuser (4,24,1105,64) | 105.68 | 47.12 | 41.92 | 26.77 |
-| TIMM (12,64,197,64) | 18.91 | 4.4693 | 19.31 | 12.74 |
+| CogvideoX (2,30,17776,64) | 163.37 | 61.49 | 56.29 | 34.30 |
+| Llama2 (4,32,1536,128) | 130.99 | 38.16 | 35.52 | 26.63 |
+| UltraPixel (2,32,7285,64) | 152.03 | 58.61 | 54.12 | 33.38 |
+| Unidiffuser (4,24,1105,64) | 105.68 | 27.87 | 25.78 | 14.24 |
+| TIMM (12,64,197,64) | 18.91 | 4.4678 | 2.7617 | 3.0339 |
 
 **SageAttention**
 
 | | paper | l4_paper_env | l4_our_env | rtx5060 |
 |---|---|---|---|---|
-| CogvideoX (2,30,17776,64) | 327.57 | 67.86 | 71.21 | 59.82 |
-| Llama2 (4,32,1536,128) | 231.74 | 30.54 | 30.70 | 29.48 |
-| UltraPixel (2,32,7285,64) | 325.18 | 63.03 | 63.57 | 56.29 |
-| Unidiffuser (4,24,1105,64) | 246.93 | 40.76 | 40.99 | 32.57 |
-| TIMM (12,64,197,64) | 111.41 | 12.06 | 12.68 | 11.18 |
+| CogvideoX (2,30,17776,64) | 327.57 | 73.36 | 73.26 | 66.54 |
+| Llama2 (4,32,1536,128) | 231.74 | 51.85 | 50.70 | 48.86 |
+| UltraPixel (2,32,7285,64) | 325.18 | 69.76 | 68.11 | 58.60 |
+| Unidiffuser (4,24,1105,64) | 246.93 | 59.87 | 59.97 | 44.18 |
+| TIMM (12,64,197,64) | 111.41 | 24.56 | 24.86 | 20.08 |
 
 **Speedup**
 
 | | paper | l4_paper_env | l4_our_env | rtx5060 |
 |---|---|---|---|---|
-| CogvideoX (2,30,17776,64) | 2.01 | 1.1347 | 1.2494 | 1.865 |
-| Llama2 (4,32,1536,128) | 1.77 | 0.7905 | 0.8122 | 1.2014 |
-| UltraPixel (2,32,7285,64) | 2.14 | 1.0846 | 1.1529 | 1.7664 |
-| Unidiffuser (4,24,1105,64) | 2.34 | 0.8651 | 0.9778 | 1.2167 |
-| TIMM (12,64,197,64) | 5.89 | 2.6988 | 0.6567 | 0.8777 |
+| CogvideoX (2,30,17776,64) | 2.01 | 1.1931 | 1.3015 | 1.9399 |
+| Llama2 (4,32,1536,128) | 1.77 | 1.3589 | 1.4273 | 1.8349 |
+| UltraPixel (2,32,7285,64) | 2.14 | 1.1903 | 1.2585 | 1.7556 |
+| Unidiffuser (4,24,1105,64) | 2.34 | 2.148 | 2.3263 | 3.1029 |
+| TIMM (12,64,197,64) | 5.89 | 5.496 | 9.0003 | 6.618 |
+
+**SageAttention with passes**
+
+| | paper | l4_paper_env | l4_our_env | rtx5060 |
+|---|---|---|---|---|
+| CogvideoX (2,30,17776,64) | — | 69.75 | 70.06 | 63.82 |
+| Llama2 (4,32,1536,128) | — | 30.94 | 30.17 | 29.55 |
+| UltraPixel (2,32,7285,64) | — | 63.06 | 61.65 | 54.96 |
+| Unidiffuser (4,24,1105,64) | — | 40.83 | 40.00 | 34.85 |
+| TIMM (12,64,197,64) | — | 12.02 | 12.01 | 11.93 |
+
+**Speedup with passes**
+
+| | paper | l4_paper_env | l4_our_env | rtx5060 |
+|---|---|---|---|---|
+| CogvideoX (2,30,17776,64) | — | 1.1342 | 1.2447 | 1.8606 |
+| Llama2 (4,32,1536,128) | — | 0.8109 | 0.8494 | 1.1096 |
+| UltraPixel (2,32,7285,64) | — | 1.076 | 1.1392 | 1.6466 |
+| Unidiffuser (4,24,1105,64) | — | 1.4649 | 1.5516 | 2.4478 |
+| TIMM (12,64,197,64) | — | 2.6909 | 4.3501 | 3.9311 |
 
 ## Table 8: end-to-end metrics
 

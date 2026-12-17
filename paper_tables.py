@@ -14,7 +14,7 @@ TABLES = {
     'T1': ('Table 1: quantization granularity and smoothing (✓: smoothing K on)', T1_ROWS, T1_COLS),
     'T4_5': ('Table 4–5: P·V accumulator, mean and worst over layers', ['FP32 mean', 'FP16 mean', 'FP32 worst', 'FP16 worst'], ['Cos Sim↑', 'Relative L1↓', 'RMSE↓']),
     'T7': ('Table 7: speed at real model shapes (TOPS)', ['CogvideoX (2,30,17776,64)', 'Llama2 (4,32,1536,128)', 'UltraPixel (2,32,7285,64)', 'Unidiffuser (4,24,1105,64)', 'TIMM (12,64,197,64)'],
-           ['Original attention', 'SageAttention', 'Speedup']),
+           ['Original attention', 'SageAttention', 'Speedup', 'SageAttention with passes', 'Speedup with passes']),
     'T8': ('Table 8: end-to-end metrics', ['Llama2 WikiText↓', 'Llama2 Lambada↑', 'Llama2 MMLU↑', 'CogvideoX CLIPSIM↑', 'CogvideoX FScore↑',
            'Unidiffuser FID↓', 'Unidiffuser sFID↓', 'Unidiffuser CLIP↑', 'Unidiffuser IR↑', 'UltraPixel FID↓', 'UltraPixel sFID↓', 'UltraPixel CLIP↑', 'UltraPixel IR↑',
            'TIMM ImageNet↑', 'TIMM Sketch↑', 'TIMM ImageNet-r↑', 'Llava1.6 TextVQA↑', 'Llava1.6 POPE↑', 'Llava1.6 VQAv2↑'], ['Full-Precision', 'SageAttention']),
@@ -32,8 +32,8 @@ PAPER = {
         'Per-block ✗': [5.825, 2.014, 229.08, 195.67, 84.18], 'Per-block ✓': [5.824, 3.718, 166.93, 179.98, 84.76], 'Per-tensor ✗': [5.826, 1.902, 267.06, 196.26, 84.12],
         'Per-tensor ✓': [5.824, 3.640, 167.65, 180.21, 84.69], 'FlashAttn3 (with quant)': [5.850, 3.394, 394.13, 383.61, 84.70]},
  'T4_5': {'FP32 mean': [99.98, 0.0156, 2.94e-3], 'FP16 mean': [99.98, 0.0156, 2.94e-3], 'FP32 worst': [99.84, 0.0511, 4.229e-3], 'FP16 worst': [99.84, 0.0511, 4.229e-3]},
- 'T7': {'CogvideoX (2,30,17776,64)': [163.37, 327.57, 2.01], 'Llama2 (4,32,1536,128)': [130.99, 231.74, 1.77], 'UltraPixel (2,32,7285,64)': [152.03, 325.18, 2.14],
-        'Unidiffuser (4,24,1105,64)': [105.68, 246.93, 2.34], 'TIMM (12,64,197,64)': [18.910, 111.41, 5.89]},
+ 'T7': {'CogvideoX (2,30,17776,64)': [163.37, 327.57, 2.01, None, None], 'Llama2 (4,32,1536,128)': [130.99, 231.74, 1.77, None, None], 'UltraPixel (2,32,7285,64)': [152.03, 325.18, 2.14, None, None],
+        'Unidiffuser (4,24,1105,64)': [105.68, 246.93, 2.34, None, None], 'TIMM (12,64,197,64)': [18.910, 111.41, 5.89, None, None]},
  'T8': {'Llama2 WikiText↓': [5.823, 5.824], 'Llama2 Lambada↑': [0.886, 0.887], 'Llama2 MMLU↑': [0.46, 0.46], 'CogvideoX CLIPSIM↑': [0.1837, 0.1836], 'CogvideoX FScore↑': [3.7684, 3.8339],
         'Unidiffuser FID↓': [163.33, 166.49], 'Unidiffuser sFID↓': [145.08, 143.18], 'Unidiffuser CLIP↑': [0.3152, 0.3154], 'Unidiffuser IR↑': [0.1609, 0.1521],
         'UltraPixel FID↓': [179.78, 179.79], 'UltraPixel sFID↓': [141.35, 141.63], 'UltraPixel CLIP↑': [0.3132, 0.3131], 'UltraPixel IR↑': [0.6169, 0.6110],
@@ -82,12 +82,13 @@ def ours(root, source):
             T['T4_5'][f'{kind} mean'] = [sum(f(r['cos']) for r in l)/len(l)*100, sum(f(r['L1']) for r in l)/len(l), sum(f(r['RMSE']) for r in l)/len(l)]
             T['T4_5'][f'{kind} worst'] = [min(f(r['cos']) for r in l)*100, max(f(r['L1']) for r in l), max(f(r['RMSE']) for r in l)]
     # T7, T10
-    for s, a in zip(TABLES['T7'][1], ('CogVid', 'Llama2', 'UltraPix', 'Unidif', 'TIMM')):
-        r = find(d2, setting=a)
+    # exp2_table7: the paper's baseline in every row (FlashAttention2 / xformers / Torch); SageAttention timed as the kernel only, like the paper, and with the passes
+    d7t = read(root, 'exp2_table7.csv')
+    for s, a in zip(TABLES['T7'][1], ('CogvideoX', 'Llama2', 'UltraPixel', 'Unidiffuser', 'TIMM')):
+        r = find(d7t, model=a)
         if r:
-            # PyTorch "math" attention as the TIMM baseline only in PyTorch 2.4 (from 2.5 on it upcasts FP16 to FP32 and is not comparable); otherwise FlashAttention2
-            o = d(r, 'torch_math_tops' if a == 'TIMM' and source == 'l4_paper_env' else 'flash_tops'); g = d(r, 'sage_total_tops')
-            T['T7'][s] = [o, g, g/o if o and g else None]
+            o, g, t = d(r, 'baseline_tops'), d(r, 'sage_kernel_tops'), d(r, 'sage_total_tops')
+            T['T7'][s] = [o, g, g/o if o and g else None, t, t/o if o and t else None]
     for m, a in (('CogvideoX', 'CogVid'), ('UltraPixel', 'UltraPix')):
         r = find(d2, setting=a); T['T10'][m + ' ✗'] = [d(r, 'sage_no_smoothing_tops')]; T['T10'][m + ' ✓'] = [d(r, 'sage_total_tops')]
     # T8
@@ -195,7 +196,7 @@ md = ['# The paper and three reproduction environments, in the paper\'s table la
       '| l4_paper_env | L4 | Python 3.11, PyTorch 2.4.0+cu121, Triton 3.0.0 |', '| l4_our_env | L4 | Python 3.13, PyTorch 2.11.0+cu130, Triton 3.6.0 |', '| rtx5060 | RTX 5060 Laptop | Python 3.12, PyTorch 2.11.0+cu128, Triton 3.6.0 |', '']
 NOTE = {'T1': 'Per-block is the authors\' real kernel here; per-token and per-tensor are simulations. FlashAttention-3 cannot be measured because it needs a Hopper GPU. CogVideo Fscore and UltraPixel FID were not measured.',
        'T4_5': 'The paper uses Llama2 and Unidiffuser layers; we use the 12 layers of ViT-B/16.',
-       'T7': 'Original attention: FlashAttention2; for TIMM, PyTorch “math” attention in the PyTorch 2.4 environment (l4_paper_env) and FlashAttention2 elsewhere, because from PyTorch 2.5 on the math backend upcasts FP16 to FP32. The paper\'s Sage numbers time the kernel only; ours include smoothing and quantization. The paper uses xformers as the baseline for Unidiffuser, we use FlashAttention2.',
+       'T7': 'Original attention as in the paper: FlashAttention2 for CogvideoX, Llama2 and UltraPixel, xformers for Unidiffuser, Torch for TIMM; defined as in the authors\' bench/bench_baseline.py (PyTorch SDPA flash / memory-efficient / math backend). SageAttention: the kernel only, as timed in the paper; "with passes" adds the separate smoothing and quantization passes of the v1 code. From PyTorch 2.5 on the math backend is slower even in FP16, so the TIMM row is comparable to the paper only in l4_paper_env (PyTorch 2.4). Experiment exp2_table7.py.',
        'T8': 'Full precision is FP16 for Unidiffuser and UltraPixel. UltraPixel: 8 images here (256 in the paper), no FID. Lambada: last-token accuracy. Llava: 400 random questions per set here.',
        'T9': 'N = 4096 here (the paper does not state it). T, vT, vB are simulations; B is the real kernel.',
        'T10': '✗: smoothing off, ✓: on; both include quantization.',

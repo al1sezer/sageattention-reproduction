@@ -173,3 +173,17 @@ Question: why INT8 (not FP8) for Q, K? Why FP16 for P, V? With the real Q, K, V 
     ('## Experiment 9: Llama2-7B, all layers', "run('exp9_llama', f'{PY} exp9_data_types.py llama')"),
     ('## Experiment 9: Unidiffuser, all layers', "run('exp9_unidiffuser', f'{PY} exp9_data_types.py unidiffuser')"),
 ], code_files=('common.py', 'exp9_data_types.py'))
+
+# ================= 4) Short notebook: paper Table 7 with the paper's baseline in every row, both environments =================
+notebook('L4_table7.ipynb', '''
+# SageAttention: paper Table 7 with the paper's own baselines (L4, both environments)
+Table 7 compares with each model's original attention: FlashAttention2 for CogVideoX, Llama2 and UltraPixel, xformers for Unidiffuser, Torch for TIMM.
+As in the authors' `bench/bench_baseline.py`, these are PyTorch SDPA backends (flash / memory-efficient / math).
+
+1. **Runtime → Change runtime type → L4 GPU**.
+2. **Run all**. About 10 minutes (mostly installation).
+3. Results go to the `sageattention_table7` folder on Drive (`l4_paper_env/` and `l4_our_env/`); downloaded as a zip at the end.
+''', 'sageattention_table7', INSTALL_PAPER + 'pip install -q torch==2.11.0 torchvision==0.26.0 triton==3.6.0\n', '/content/py311/bin/python', [
+    ("## Paper's environment (PyTorch 2.4)", "run('exp2_table7_paper_env', f'RESULTS=\"{RESULTS}/l4_paper_env\" {PY} exp2_table7.py')"),
+    ('## Our environment (PyTorch 2.11)', "run('exp2_table7_our_env', f'RESULTS=\"{RESULTS}/l4_our_env\" python exp2_table7.py')"),
+], code_files=('common.py', 'exp2_table7.py'))

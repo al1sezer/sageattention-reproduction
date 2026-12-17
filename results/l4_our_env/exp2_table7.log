@@ -1,0 +1,5 @@
+CogvideoX   FlashAttn2 baseline=56.29 flash=56.20 kernel=73.26 total=70.06 TOPS | speedup kernel 1.30x, total 1.24x
+Llama2      FlashAttn2 baseline=35.52 flash=35.41 kernel=50.70 total=30.17 TOPS | speedup kernel 1.43x, total 0.85x
+UltraPixel  FlashAttn2 baseline=54.12 flash=54.31 kernel=68.11 total=61.65 TOPS | speedup kernel 1.26x, total 1.14x
+Unidiffuser xformers   baseline=25.78 flash=41.10 kernel=59.97 total=40.00 TOPS | speedup kernel 2.33x, total 1.55x
+TIMM        Torch      baseline=2.76 flash=17.71 kernel=24.86 total=12.01 TOPS | speedup kernel 9.00x, total 4.35x

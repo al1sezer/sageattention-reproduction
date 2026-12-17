@@ -25,7 +25,8 @@ L4 has the same architecture as the RTX 4090 (Ada); RTX 5060 is Blackwell, so it
 experiments/
   common.py                shared code: error metrics, reference attention, authors' kernel wrapper, PyTorch simulation, attention swap
   exp1_kernel_error.py     Exp. 1  kernel error on normally distributed Q, K, V              -> paper Table 9
-  exp2_speed.py            Exp. 2  kernel speed (TOPS)                                       -> Fig. 6-9, Tables 7, 10
+  exp2_speed.py            Exp. 2  kernel speed (TOPS)                                       -> Fig. 6-9, Table 10
+  exp2_table7.py           Exp. 2b speed at real model shapes, the paper's baseline per row  -> Table 7
   exp4_vit_imagenet.py     Exp. 4  ViT on ImageNet / Sketch / ImageNet-R, accumulator, adaptive -> Tables 1, 4-5, 8, 11
   exp5_unidiffuser.py      Exp. 5  Unidiffuser text-to-image, FID / CLIP                      -> Tables 1, 8, 18
   exp6_llama2.py           Exp. 6  Llama2-7B perplexity, LAMBADA, MMLU                        -> Tables 1, 8, 13 (FP16 part)
@@ -107,7 +108,7 @@ export PYTHONPATH=$PWD        # the kernel is pure Triton, nothing to compile
 | transformers / timm | 4.46.3 / 1.0.32 | 5.27.1 / 1.0.32 | 5.27.1 / 1.0.32 |
 | Other | datasets 3.0.1, pyarrow 17.0.0, numpy < 2 | diffusers 0.43.0, accelerate, datasets, pytorch-fid | diffusers 0.43.0, accelerate 1.16.0, datasets 5.2.0, pytorch-fid 0.3.0, numpy 2.5.4 |
 | Experiments run | 1, 2, 4, 6 (Table 1 rows) | 1, 2, 4-9, CogVideoX | 1, 2, 4, 5, 9, authors' benchmark |
-| Notebook / script | `colab/L4_paper_env.ipynb` | `colab/L4_our_env.ipynb`, `colab/L4_tables_2_3_17.ipynb` | `run_local.sh`, single scripts |
+| Notebook / script | `colab/L4_paper_env.ipynb`, `colab/L4_table7.ipynb` | `colab/L4_our_env.ipynb`, `colab/L4_tables_2_3_17.ipynb`, `colab/L4_table7.ipynb` | `run_local.sh`, single scripts |
 
 The paper (App. A.1) used Python 3.11, PyTorch 2.4.0+cu121 and a Triton nightly from 2024-08-16. That nightly can no longer be
 installed, so the paper environment uses Triton 3.0.0, which ships with PyTorch 2.4.0; transformers 5.x does not support PyTorch 2.4,
