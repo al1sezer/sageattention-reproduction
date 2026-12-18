@@ -4,14 +4,18 @@
 #   L4_tables_2_3_17.ipynb  : data type choice (Tables 2, 3, 17), our environment -> results/l4_our_env
 # When each experiment finishes it writes a marker file to Drive; if the session drops, "Run all" skips the finished ones and continues where it left off.
 import json, os
+# B: this folder; notebooks are written here, experiment code is read from ../experiments
 B = os.path.dirname(os.path.abspath(__file__))
+# experiment files copied into a notebook by default
 CODE = ('common.py', 'exp1_kernel_error.py', 'exp2_speed.py', 'exp4_vit_imagenet.py', 'exp5_unidiffuser.py', 'exp6_llama2.py', 'exp7_llava.py', 'exp8_ultrapixel.py', 'exp9_data_types.py')
 
 def notebook(name, title, folder, install, py, experiments, code_files=CODE):
+    # H: cell list; md() and code() append a markdown or code cell
     H = []
     def md(t): H.append(dict(cell_type='markdown', metadata={}, source=t.strip().splitlines(True)))
     def code(t): H.append(dict(cell_type='code', metadata={}, source=t.strip('\n').splitlines(True), outputs=[], execution_count=None))
     md(title)
+    # setup cell: GPU check, Drive mount, environment variables, run() helper that skips finished runs
     code(f'''
 !nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
 import os, subprocess, torch
@@ -32,7 +36,8 @@ def run(name, cmd, marker=None):
     else: print(name, 'FAILED; log:', f'{{RESULTS}}/{{name}}.log', '- the other experiments continue')
 print(RESULTS)
 ''')
-    code(install)
+    code(install)  # install cell, differs per environment
+    # clone the authors' v1 code at a fixed commit and print the library versions
     code('''
 !test -d /content/sage_v1 || git clone -q -b sageattention-1 https://github.com/thu-ml/SageAttention.git /content/sage_v1
 !cd /content/sage_v1 && git checkout -q 2bec28a19edaba8cddfba60c0ab87a0f7f9b58f6 && git log --oneline -1
@@ -41,23 +46,28 @@ print(r.stdout, r.stderr[-1500:]); assert r.returncode == 0, 'Installation is br
 open(f'{RESULTS}/gpu_info.txt', 'w').write(subprocess.run(['nvidia-smi', '--query-gpu=name,driver_version', '--format=csv,noheader'], capture_output=True, text=True).stdout + r.stdout)
 ''')
     md('## Experiment code\nThese cells only write the files (a copy of the `reproduce/` folder on the computer).')
+    # one %%writefile cell per experiment file, so the notebook is self-contained
     for f in code_files:
         code(f'%%writefile /content/code/{f}\n' + open(os.path.join(B, '..', 'experiments', f), encoding='utf8').read())
+    # experiment cells, each with an optional markdown heading
     for title_, cell in experiments:
         if title_: md(title_)
         code(cell)
     md('## Download the results')
+    # last cell: zip the Drive results folder and download it
     code(f'''
 import shutil; shutil.make_archive('/content/{folder}', 'zip', RESULTS); print(sorted(os.listdir(RESULTS)))
 try:
     from google.colab import files; files.download('/content/{folder}.zip')
 except Exception as e: print(e)
 ''')
+    # save as .ipynb (nbformat 4) with the L4 GPU preselected for Colab
     json.dump(dict(cells=H, metadata=dict(accelerator='GPU', colab=dict(gpuType='L4', provenance=[]), kernelspec=dict(name='python3', display_name='Python 3')), nbformat=4, nbformat_minor=0),
               open(os.path.join(B, name), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
     print(name, len(H), 'cells')
 
 # ---- shared data cells ----
+# IN1K: ImageNet validation shards from Hugging Face; sets in1k=True only if all 14 arrived
 IN1K = '''
 # the 14 shards are downloaded one by one with Python (the hf command downloaded only 1 shard on the first try); if not all arrive, ImageNet is skipped
 in1k = False
@@ -67,6 +77,7 @@ try:
     import glob; n = len(glob.glob('/content/data/in1k/data/validation-*.parquet')); in1k = n == 14; print('ImageNet shards:', n, '/ 14')
 except Exception as e: print('Could not download ImageNet (needs HF_TOKEN and dataset access), skipping:', type(e).__name__, str(e)[:200])
 '''
+# SKR: ImageNet-R and ImageNet-Sketch downloads, skipped if already done
 SKR = '''
 %%bash
 cd /content/data
@@ -75,6 +86,7 @@ if [ ! -f s.done ]; then wget -q -O s.zip https://huggingface.co/datasets/songwe
   echo "4d3ce6b82a7c48aabf14aeac105eb533e75707f152cc858f55bfc022031a72ed  s.zip" | sha256sum -c && unzip -q -o s.zip && rm s.zip && touch s.done; fi
 echo "R: $(find imagenet-r -name '*.jpg' | wc -l) (30000 expected)   Sketch: $(find sketch -iname '*.jpeg' | wc -l) (about 50900 expected)"
 '''
+# COCO: 2014 caption annotations, the prompts for Unidiffuser and UltraPixel
 COCO = '''
 %%bash
 cd /content/data; [ -f annotations/captions_val2014.json ] || { wget -q -O a.zip http://images.cocodataset.org/annotations/annotations_trainval2014.zip && unzip -q -o a.zip annotations/captions_val2014.json && rm a.zip; }
@@ -82,10 +94,12 @@ ls -l annotations
 '''
 
 # ================= 1) Our environment =================
+# INSTALL_OURS: pinned versions of our environment
 INSTALL_OURS = '''
 !pip install -q torch==2.11.0 torchvision==0.26.0 triton==3.6.0 transformers==5.27.1 timm==1.0.32 diffusers==0.43.0 accelerate datasets pyarrow einops munch ftfy "huggingface_hub[cli]"
 !pip install -q --no-deps pytorch-fid "torchtools @ git+https://github.com/pabloppp/pytorch-tools"
 '''
+# ULTRA: clone UltraPixel at a fixed commit and download its model weights
 ULTRA = '''
 %%bash
 set -e; cd /content
@@ -93,6 +107,7 @@ set -e; cd /content
 for f in stage_a previewer effnet_encoder stage_b_lite_bf16 stage_c_bf16; do hf download stabilityai/StableWurst $f.safetensors --local-dir models --quiet; done
 hf download roubaofeipi/UltraPixel ultrapixel_t2i.safetensors --local-dir models --quiet; ls -lh models
 '''
+# notebook 1: remaining experiments in our environment
 notebook('L4_our_env.ipynb', '''
 # SageAttention: L4 + our environment (PyTorch 2.11) — all remaining experiments
 Python: Colab's · PyTorch 2.11.0 · Triton 3.6.0 · transformers 5.27.1 (same versions as the environment on the computer).
@@ -110,7 +125,7 @@ Experiments that already finished on the L4 in this environment are not repeated
 | 6 Llama2 perplexity, Table 1 rows | Table 1 | 45 min |
 | 5 Unidiffuser, 256 images | Table 1, 8, 18 | 4 hours |
 | 8 UltraPixel, remaining 5 images | Table 8 | 1.5 hours |
-''', 'sageattention_yeni', INSTALL_OURS, 'python', [
+''', 'sageattention_yeni', INSTALL_OURS, 'python', [  # Drive folder, install cell, python, then (heading, cell) pairs
     ('## Experiment 2: speed (paper Figure 6–7, Table 7, 10)', "run('exp2', f'{PY} exp2_speed.py')"),
     ('## Data: ImageNet validation set (6.4 GB, needs access)', IN1K),
     ('## Experiment 4: ViT, ImageNet 50,000 (paper Tables 1 and 8; Sketch and R already finished)',
@@ -124,6 +139,7 @@ Experiments that already finished on the L4 in this environment are not repeated
 ])
 
 # ================= 2) The paper's environment =================
+# INSTALL_PAPER: separate Python 3.11 venv with PyTorch 2.4; PY points to its python
 INSTALL_PAPER = '''
 %%bash
 # Paper Appendix A.1: Python 3.11, torch 2.4.0+cu121, triton-nightly 20240816. The nightly can no longer be downloaded: torch 2.4.0's own Triton (3.0.0) is installed.
@@ -136,6 +152,7 @@ uv pip install -q -p /content/py311 torch==2.4.0 torchvision==0.19.0 "numpy<2" -
 uv pip install -q -p /content/py311 torch==2.4.0 torchvision==0.19.0 "numpy<2" transformers==4.46.3 timm==1.0.32 setuptools accelerate datasets==3.0.1 pyarrow==17.0.0 pillow --index-url https://download.pytorch.org/whl/cu121 --extra-index-url https://pypi.org/simple --index-strategy unsafe-best-match
 /content/py311/bin/python -c "import torch, torchvision, transformers; assert torch.__version__.startswith('2.4.0') and torchvision.__version__.startswith('0.19.0') and transformers.__version__ == '4.46.3', (torch.__version__, torchvision.__version__, transformers.__version__)"
 '''
+# notebook 2: the key experiments in the paper's software environment
 notebook('L4_paper_env.ipynb', '''
 # SageAttention: L4 + the paper's environment (Appendix A.1)
 Python 3.11 · PyTorch 2.4.0+cu121 · Triton 3.0.0 (the closest version to the paper's nightly) · transformers 4.46.3 (5.x does not work with this PyTorch). GPU and experiment code are the same as in the our-environment notebook; only the environment changes.
@@ -159,9 +176,11 @@ Python 3.11 · PyTorch 2.4.0+cu121 · Triton 3.0.0 (the closest version to the p
     ('## Experiment 4: ViT, three datasets (paper Tables 1 and 8)',
      "run('exp4', f'{PY} exp4_vit_imagenet.py ' + ('in1k=/content/data/in1k/data ' if in1k else '') + 'sketch=/content/data/sketch r=/content/data/imagenet-r')"),
     ('## Experiment 6: Llama2 perplexity (FP16, SageAttention and the six rows of Table 1)', "run('exp6_table1', f'{PY} exp6_llama2.py ppl table1')"),
+# only the files these experiments need
 ], code_files=('common.py', 'exp1_kernel_error.py', 'exp2_speed.py', 'exp4_vit_imagenet.py', 'exp6_llama2.py'))
 
 # ================= 3) Short notebook: data type choice (Tables 2, 3, 17) =================
+# notebook 3: Q·K and P·V data type comparison (exp9)
 notebook('L4_tables_2_3_17.ipynb', '''
 # SageAttention: data type choice (paper Tables 2, 3 and 17), L4 + our environment
 Question: why INT8 (not FP8) for Q, K? Why FP16 for P, V? With the real Q, K, V from all layers of Llama2-7B and Unidiffuser.
@@ -175,6 +194,7 @@ Question: why INT8 (not FP8) for Q, K? Why FP16 for P, V? With the real Q, K, V 
 ], code_files=('common.py', 'exp9_data_types.py'))
 
 # ================= 4) Short notebook: paper Table 7 with the paper's baseline in every row, both environments =================
+# notebook 4: Table 7 in both environments in one session
 notebook('L4_table7.ipynb', '''
 # SageAttention: paper Table 7 with the paper's own baselines (L4, both environments)
 Table 7 compares with each model's original attention: FlashAttention2 for CogVideoX, Llama2 and UltraPixel, xformers for Unidiffuser, Torch for TIMM.
@@ -183,7 +203,7 @@ As in the authors' `bench/bench_baseline.py`, these are PyTorch SDPA backends (f
 1. **Runtime → Change runtime type → L4 GPU**.
 2. **Run all**. About 10 minutes (mostly installation).
 3. Results go to the `sageattention_table7` folder on Drive (`l4_paper_env/` and `l4_our_env/`); downloaded as a zip at the end.
-''', 'sageattention_table7', INSTALL_PAPER + 'pip install -q torch==2.11.0 torchvision==0.26.0 triton==3.6.0\n', '/content/py311/bin/python', [
+''', 'sageattention_table7', INSTALL_PAPER + 'pip install -q torch==2.11.0 torchvision==0.26.0 triton==3.6.0\n', '/content/py311/bin/python', [  # paper venv + PyTorch 2.11 in Colab's own python
     ("## Paper's environment (PyTorch 2.4)", "run('exp2_table7_paper_env', f'RESULTS=\"{RESULTS}/l4_paper_env\" {PY} exp2_table7.py')"),
     ('## Our environment (PyTorch 2.11)', "run('exp2_table7_our_env', f'RESULTS=\"{RESULTS}/l4_our_env\" python exp2_table7.py')"),
 ], code_files=('common.py', 'exp2_table7.py'))
